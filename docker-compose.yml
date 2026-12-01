@@ -1,0 +1,98 @@
+# 便携式网络安全应急演练一体机（CT-100 底座全栈统一编排文件）
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: drill-mysql
+    restart: always
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-CHANGE_ME}
+      MYSQL_DATABASE: drill_platform
+      MYSQL_USER: drill
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-CHANGE_ME}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -udrill -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    container_name: drill-redis
+    restart: always
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  minio:
+    image: chrislusf/seaweedfs:latest
+    container_name: drill-minio
+    restart: always
+    command: "server -dir=/data -s3 -s3.port=9000 -filer -filer.port=9001"
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  guacd:
+    image: guacamole/guacd:1.5.5
+    container_name: drill-guacd
+    restart: always
+    ports:
+      - "4822:4822"
+    volumes:
+      - ./recordings:/recordings
+
+  backend:
+    build: ./drill-platform-backend
+    container_name: drill-backend
+    restart: always
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      TZ: Asia/Shanghai
+      DATABASE_URL: mysql+pymysql://drill:${MYSQL_PASSWORD:-CHANGE_ME}@mysql:3306/drill_platform?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      MINIO_ENDPOINT: minio:9000
+      GUACD_HOST: guacd
+      PVE_HOST: 3.3.3.1
+      PVE_NODE: zrxx
+      PVE_USER: root@pam
+      PVE_PASSWORD: ${PVE_PASSWORD:-CHANGE_ME}
+      PVE_SSH_USER: root
+      PVE_SSH_PASSWORD: ${PVE_SSH_PASSWORD:-CHANGE_ME}
+      STORAGE_DIR: /app/storage
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  frontend:
+    build: ./drill-platform-frontend
+    container_name: drill-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8006:8006"
+
+volumes:
+  mysql_data:
+  redis_data:
+  minio_data:

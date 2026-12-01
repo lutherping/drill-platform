@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.env
+drill_local.db
+
+# Node / Frontend
+node_modules/
+dist/
+*.local
+
+# Runtime Storage & Recordings
+storage/
+recordings/
+*.guac
+*.zip
+
+# 病毒/恶意样本（不入库；GitHub AUP 禁止托管恶意软件）
+靶场/蠕虫病毒类/
+
+# 密钥与证书私钥
+drill-platform-frontend/ssl/*.key
+drill-platform-frontend/ssl/*.pem
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+*.log

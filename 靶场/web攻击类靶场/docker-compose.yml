@@ -1,0 +1,48 @@
+version: "2.4"
+
+services:
+  web:
+    build: .
+    image: zrxx/sqli-admin-range:1.0
+    container_name: sqli-admin-range-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-80}:80"
+    environment:
+      TZ: Asia/Shanghai
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: corp_site
+      DB_USER: webapp
+      DB_PASS: Web@pp_2026
+      RANGE_FLAG: "${RANGE_FLAG:-}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: sqli-admin-range-db
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-R00t@SqliRange}"
+      MYSQL_DATABASE: corp_site
+      MYSQL_USER: webapp
+      MYSQL_PASSWORD: Web@pp_2026
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  db_data:

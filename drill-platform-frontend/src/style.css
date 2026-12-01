@@ -1,0 +1,219 @@
+/* ==========================================================================
+   ZRXX 便携式实战演练靶场平台 — 原创高质感暗黑赛博视觉系统（100% 离线本地化）
+   ========================================================================== */
+:root {
+  --bg-canvas: #070b14;
+  --bg-surface: #0f1626;
+  --bg-card: #131c31;
+  --bg-card-hover: #18243f;
+  --bg-elevated: #1e293b;
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-glow: rgba(34, 211, 238, 0.48);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7e8da4;
+
+  --accent-cyan: #06b6d4;
+  --accent-cyan-bright: #22d3ee;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-violet: #8b5cf6;
+
+  /* Element Plus Dark Theme Variables */
+  --el-bg-color: #121a2d;
+  --el-bg-color-overlay: #172138;
+  --el-fill-color-blank: rgba(10, 15, 28, 0.72);
+  --el-fill-color-light: rgba(255, 255, 255, 0.06);
+  --el-text-color-primary: #f8fafc;
+  --el-text-color-regular: #cbd5e1;
+  --el-text-color-secondary: #8b9bb4;
+  --el-border-color: rgba(148, 163, 184, 0.2);
+  --el-border-color-light: rgba(148, 163, 184, 0.14);
+  --el-border-color-lighter: rgba(148, 163, 184, 0.08);
+  --el-color-primary: #06b6d4;
+  --el-mask-color: rgba(3, 6, 14, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.24);
+}
+
+/* 通用暗黑科技玻璃面板（去除全屏离屏高斯模糊合成开销，保持滚动 60fps 丝滑） */
+.range-panel {
+  background: linear-gradient(165deg, rgba(21, 31, 52, 0.95) 0%, rgba(13, 20, 35, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+/* 场景卡片底板（带光影悬浮与辉光边框） */
+.range-card {
+  position: relative;
+  background: linear-gradient(175deg, rgba(22, 33, 56, 0.96) 0%, rgba(13, 19, 33, 0.99) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.17);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+}
+.range-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-accent, linear-gradient(90deg, #06b6d4, transparent));
+  z-index: 3;
+}
+.range-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 211, 238, 0.52);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 28px rgba(6, 182, 212, 0.14);
+}
+
+/* 按钮体系 */
+.btn-cyber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(6, 182, 212, 0.14);
+  color: #22d3ee;
+  transition: all 0.2s ease;
+  user-select: none;
+  text-decoration: none;
+}
+.btn-cyber:hover:not(:disabled) {
+  background: #06b6d4;
+  color: #061019;
+  border-color: #22d3ee;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+}
+.btn-cyber:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-cyber.primary {
+  background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.32);
+}
+.btn-cyber.primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.48);
+}
+.btn-cyber.emerald {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+.btn-cyber.emerald:hover:not(:disabled) {
+  background: #10b981;
+  color: #041810;
+}
+.btn-cyber.amber {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+.btn-cyber.amber:hover:not(:disabled) {
+  background: #f59e0b;
+  color: #181003;
+}
+.btn-cyber.danger {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+}
+.btn-cyber.danger:hover:not(:disabled) {
+  background: #f43f5e;
+  color: #ffffff;
+}
+.btn-cyber.ghost {
+  border-color: rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+}
+.btn-cyber.ghost:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(6, 182, 212, 0.08);
+  color: #f8fafc;
+}
+
+/* 运行状态圆点 */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.running {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+.status-dot.stopped {
+  background: #64748b;
+}
+
+/* Element Plus 暗黑细节覆盖 */
+.el-dialog, .el-drawer, .el-message-box {
+  background: #121a2d !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+}
+.el-dialog__title, .el-drawer__title, .el-message-box__title, .el-form-item__label {
+  color: #f8fafc !important;
+}
+.el-input__wrapper, .el-textarea__inner, .el-select__wrapper {
+  background-color: #0b1120 !important;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.22) inset !important;
+  color: #f8fafc !important;
+}
+.el-input__inner {
+  color: #f8fafc !important;
+}
+.el-table {
+  --el-table-bg-color: transparent !important;
+  --el-table-tr-bg-color: rgba(255, 255, 255, 0.015) !important;
+  --el-table-header-bg-color: rgba(7, 11, 20, 0.72) !important;
+  --el-table-header-text-color: #38bdf8 !important;
+  --el-table-row-hover-bg-color: rgba(6, 182, 212, 0.09) !important;
+  --el-table-border-color: rgba(148, 163, 184, 0.1) !important;
+  color: #e2e8f0 !important;
+}

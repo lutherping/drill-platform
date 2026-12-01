@@ -1,0 +1,6 @@
+README.md
+docs/
+init/
+.env
+.env.*
+*.md

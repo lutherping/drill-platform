@@ -1,0 +1,3 @@
+# Dirsearch started Mon Nov 23 16:51:44 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://192.168.200.161 -w /tmp/dirs.txt -e php,html -r --quiet
+
+301   358B   http://192.168.200.161/admin    -> REDIRECTS TO: http://192.168.200.161/admin/
